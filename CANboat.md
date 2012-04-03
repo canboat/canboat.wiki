@@ -11,5 +11,4 @@ database, thus making it impossible for open source developers to get access to 
 For this reason we have reverse engineered the NMEA 2000 database by network
 observation and assembling data from public sources. Since we are reverse engineering we are also able to include company specific PGNs from companies such as Navico, Airmar and Furuno.
 
-Due to NDA restrictions this project does not yet contain the necessary code to talk directly with the most common CAN interface used in the marine electronics world, the Actisense NGT-1. Binary versions of the necessary programs can be obtained from [http://www.keversoft.com/packetlogger].
-
+Due to NDA restrictions this project does not yet contain the necessary code to talk directly with the most common CAN interface used in the marine electronics world, the Actisense NGT-1. Binary versions of the necessary programs can be obtained from http://www.keversoft.com/Keversoft/Packetlogger.html
