@@ -4,7 +4,7 @@ Welcome to the canboat wiki!
 
 Programs included in CANboat:
 
-* [analyzer]
-* [n2kd]
-* [iptee]
-* [nmea0183-serial]
+* [analyzer](analyzer)
+* [n2kd](n2kd)
+* [iptee](iptee)
+* [nmea0183-serial](nmea0183-serial)
