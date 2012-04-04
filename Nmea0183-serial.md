@@ -1,0 +1,13 @@
+nmea0183-serial is an extremely simple program that opens a serial port using POSIX system calls and then sends out the data received on stdout. As such it is very much written in the [[UNIX filter]] style of programming.
+
+It is commonly used together with [[iptee]] and other receivers of this data to send the received data to consumers.
+
+The principal use is with an AIS receiver. The author uses the following to send data to [Marine Traffic](http://www.marinetraffic.com) and [AISHub](http://www.aishub.com):
+
+```
+MARINETRAFFIC="-u 195.251.168.18 6047"
+AISHUB="-u 87.121.76.11 2112"
+nmea0183-serial -r -d /dev/ttyUSB0 | iptee $MARINETRAFFIC $AISHUB
+```
+
+As said this program is very simple. Simplistic even -- it can't even switch baud rate to a different value than 38,400.
