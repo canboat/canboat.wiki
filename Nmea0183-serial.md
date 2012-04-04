@@ -11,3 +11,12 @@ nmea0183-serial -r -d /dev/ttyUSB0 | iptee $MARINETRAFFIC $AISHUB
 ```
 
 As said this program is very simple. Simplistic even -- it can't even switch baud rate to a different value than 38,400.
+
+```
+Usage: nmea0183-serial [-r] [-d] device
+
+-r : read-only, do not pass stdin to stdout
+-d : debug mode
+
+Example: nmea0183-serial /dev/ttyUSB0
+```
