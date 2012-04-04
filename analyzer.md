@@ -5,10 +5,15 @@ Analyzer is the most complicated program in the CANboat project. It contains a l
 Analyzer reads data in three formats:
 
 1. Plain format.
+
     This consists of lines containing fields separated by commas. The fields are: timestamp, priority, pgn, source, destination, number of data bytes followed by up to 8 data bytes. PGNs that span multiple CAN messages are are represented by one line per CAN message.
-2. Fast format
+
+2. Fast format.
+
     This is the same as plain format but with a PGN that spans multiple CAN messages condensed to one line. The number of data bytes will be higher than 8 for such messages.
-3. Airmar format
+
+3. Airmar format.
+
     This is the format produced by [Airmar's WeatherCaster](http://www.airmartechnology.com/2009/about/download-software.php) software.
 
 For instance if we use analyzer on the following data:
@@ -42,7 +47,7 @@ The analyzer's second mode of producing the database that is kept within it can 
 | --------------------- | -------- |
 | `-raw`	        | Show the raw bytes of the message data following the parsed data. |
 | `-debug`	        | Shows internal values of the parser; check the source. |
-| `-geo {dd|dm|dms}`	| Choose which format is used to print geographical locations. |
+| `-geo \{dd|dm|dms\}`	| Choose which format is used to print geographical locations. |
 | `-json`	        | Format the output as JSON computer readable data. |
 | `-src <src>`	        | Ignore input coming from other sources than the specified one. |
 | `<pgn>`	        | Ignore PGNs other than this one. |
