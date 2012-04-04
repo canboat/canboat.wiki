@@ -1,0 +1,37 @@
+At the moment there is no automake or configure process yet. The code comes with old fashioned 'make' files.
+
+To build just run 'make' in the top level directory. It will build binaries in `rel/${platform}` .
+
+e.g.
+
+```
+git clone git://github.com/canboat/canboat
+cd canboat
+make
+```
+
+should produce output like this:
+
+```
+$ git clone git://github.com/canboat/canboat
+Cloning into canboat...
+remote: Counting objects: 32, done.
+remote: Compressing objects: 100% (25/25), done.
+remote: Total 32 (delta 6), reused 31 (delta 5)
+Receiving objects: 100% (32/32), 58.33 KiB, done.
+Resolving deltas: 100% (6/6), done.
+$ cd canboat
+$ make
+mkdir -p rel/linux-i586
+for dir in analyzer n2kd nmea0183; do make -C $dir; done
+make[1]: Entering directory `/disk2/kees/canboat/analyzer'
+cc -o ../rel/linux-i586/analyzer -I../common analyzer.c ../common/common.c 
+make[1]: Leaving directory `/disk2/kees/canboat/analyzer'
+make[1]: Entering directory `/disk2/kees/canboat/n2kd'
+cc -o ../rel/linux-i586/n2kd -I../common main.c ../common/common.c 
+make[1]: Leaving directory `/disk2/kees/canboat/n2kd'
+make[1]: Entering directory `/disk2/kees/canboat/nmea0183'
+cc -o ../rel/linux-i586/nmea0183-serial -O3 -I../common nmeareader.c ../common/common.c
+cc -o ../rel/linux-i586/iptee -O3 -I../common iptee.c ../common/common.c
+make[1]: Leaving directory `/disk2/kees/canboat/nmea0183' 
+```
