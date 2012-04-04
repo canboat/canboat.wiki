@@ -17,11 +17,13 @@ Analyzer reads data in three formats:
     This is the format produced by [Airmar's WeatherCaster](http://www.airmartechnology.com/2009/about/download-software.php) software.
 
 For instance if we use analyzer on the following data:
+
     2011-11-24-22:42:04.388,2,127251,36,255,8,7d,0b,7d,02,00,ff,ff,ff
     2011-11-24-22:42:04.390,2,127250,36,255,8,00,5a,7c,00,00,00,00,fd
     2011-11-24-22:42:04.437,2,130306,36,255,8,b1,5c,00,ee,f0,fa,ff,ff
 
 we get:
+
     $ analyzer < small.log
     N2K packet analyzer $Rev: 233 $ from $Date: 2011-11-27 22:21:08 +0100 (zo, 27 nov 2011) $
     (C) 2009-2011 Keversoft B.V., Harlingen, The Netherlands
@@ -47,7 +49,7 @@ The analyzer's second mode of producing the database that is kept within it can 
 | --------------------- | -------- |
 | `-raw`	        | Show the raw bytes of the message data following the parsed data. |
 | `-debug`	        | Shows internal values of the parser; check the source. |
-| `-geo {dd\|dm\|dms}`	| Choose which format is used to print geographical locations. |
+| `-geo {dd,dm,dms}`	| Choose which format is used to print geographical locations. |
 | `-json`	        | Format the output as JSON computer readable data. |
 | `-src <src>`	        | Ignore input coming from other sources than the specified one. |
 | `<pgn>`	        | Ignore PGNs other than this one. |
