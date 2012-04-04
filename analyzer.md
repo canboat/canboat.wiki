@@ -57,4 +57,4 @@ The analyzer's second mode of producing the database that is kept within it can 
 | `-explain`     	| Produce the human readable list of PGNs that the parser understands. |
 | `-explain-xml`	| Produce the computer readable list, in XML format, of PGNs that the parser understands. |
 
-The `-clocksrc` argument is only supported on Linux and OS X.
+The `-clocksrc` argument is only supported on POSIX platforms.
