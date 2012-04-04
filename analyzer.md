@@ -47,7 +47,7 @@ The analyzer's second mode of producing the database that is kept within it can 
 | --------------------- | -------- |
 | `-raw`	        | Show the raw bytes of the message data following the parsed data. |
 | `-debug`	        | Shows internal values of the parser; check the source. |
-| `-geo \{dd|dm|dms\}`	| Choose which format is used to print geographical locations. |
+| `-geo {dd\|dm\|dms}`	| Choose which format is used to print geographical locations. |
 | `-json`	        | Format the output as JSON computer readable data. |
 | `-src <src>`	        | Ignore input coming from other sources than the specified one. |
 | `<pgn>`	        | Ignore PGNs other than this one. |
