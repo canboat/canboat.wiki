@@ -20,3 +20,9 @@ Usage: nmea0183-serial [-r] [-d] device
 
 Example: nmea0183-serial /dev/ttyUSB0
 ```
+
+You may wonder about the `-r` option; it is used if you want to combine multiple serial ports and/or data from other sources. If you have, for instance, two serial ports you could do this:
+
+```
+nmea0183-serial -r /dev/serial-0 | nmea0183-serial /dev/serial-1 > combined-serial-data.log
+```
