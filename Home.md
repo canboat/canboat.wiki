@@ -7,6 +7,7 @@ Welcome to the canboat wiki!
 
 Programs included in CANboat:
 
+* [[actisense-serial]]
 * [[analyzer]]
 * [[n2kd]]
 * [[nmea0183-serial]]
