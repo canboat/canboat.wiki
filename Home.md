@@ -7,9 +7,14 @@ Welcome to the canboat wiki!
 
 Programs included in CANboat:
 
+NMEA 2000 / CAN interface:
 * [[actisense-serial]]
 * [[analyzer]]
 * [[n2kd]]
+* [[n2kd_monitor]]
+* [[format-message]]
+
+NMEA 0183:
 * [[nmea0183-serial]]
 * [[iptee]]
 
