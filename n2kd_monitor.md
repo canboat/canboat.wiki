@@ -1,0 +1,57 @@
+The `n2kd_monitor` program is a small Perl program that, as it name suggests, monitors your [[N2Kd]] program. It is written in Perl because it is not performance critical, and uses UNIX calls to fork processes and pipe programs together.
+
+### Use
+`n2kd_monitor` is useful because it does the following things:
+
+* Monitor whether your Actisense NGT-1 gateway is connected to the system. Once it is, it starts the pipeline that performs the real work.
+* Monitor whether the pipeline crashes. This relieves the programs from having to do any complicated stuff: when they are out of memory, crash or the Actisense device is unplugged they can just quit.
+* Optionally keep a secondary monitor program alive. This functionality is not useful yet since this program does not exist yet in an open source format.
+
+### Configuration
+It uses a configuration file, currently hardwired to `/etc/default/n2kd`.
+This can contain three variables:
+
+    ACTISENSE_PRIMARY_DEVICE=<devicename>
+    ACTISENSE_SECONDARY_DEVICE=<devicename>
+    MONITOR=false
+
+### Pipeline
+
+The pipeline kept alive by n2kd_monitor is
+               
+    +--> actisense-serial     <=> Primary Actisense device
+    |          |
+    |          v
+    |  [ actisense-serial ]   <=> 2nd Actisense device 
+    |          |
+    |          v
+    |      analyzer           # Decodes messages
+    |          |
+    |          v
+    |         n2kd            # TCP server
+    |          |
+    |          v
+    +----------+
+
+In these every component does a single thing well:
+
+* [[actisense-serial]] reads and writes to a single NGT-1.
+* [[analyzer]] decodes messages to json format.
+* [[n2kd]] serves as a TCP server.
+
+### Message format
+There is a bit of an asymmetric relationship in n2kd_monitor. Because it passes messages through [[analyzer]] in json mode any data served up by n2kd will be in json format. Messages being sent to n2kd are passed on directly to actisense-serial, so they have to be in the 'raw' ASCII format that that program understands.
+
+### Typical use
+Once you have this started, it can be used in three typical manners:
+
+* As the target of an AJAX call from a JavaScript program running on a website, through a PHP proxy usually. The proxy will connect to the `n2kd` port 2597, and it will automatically receive all data received in the last 30 seconds after 2 seconds, after which the connection will be closed.
+* As the target of a TCP connection that sends a line containing `-<lf>`. This will switch the n2kd to streaming mode, and all received correct N2K messages will be passed immediately.
+* As the target of a TCP connection that sends a line containing a 'raw' ASCII N2K message. This message will be passed on to the [[actisense-serial]] program.
+
+An example of the last is a call to order all NMEA 2000 devices on the bus to transmit their product information:
+
+    ./send-message/format-message 255 request_pgn 126996 | nc -q 0 localhost 2597
+
+Note: the -q 0 option to nc is optional; it causes the above command not to wait for the n2kd to respond with its JSON status.
+
