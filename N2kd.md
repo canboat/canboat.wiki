@@ -1,4 +1,4 @@
-The n2kd reads parsed output from [[analyzer]] in *json* format, stores it and then sends it on to TCP clients, still in *json* format, and converts the stream to a NMEA0183 data stream.
+The `n2kd` program reads parsed output from [[analyzer]] in *json* format, stores it and then sends it on to TCP clients, still in *json* format, and converts the stream to a NMEA0183 data stream.
 
 It provides three distinct TCP servers:
 
@@ -11,6 +11,7 @@ The NMEA0183 messages that can be generated are:
 * Wind data sentence MWV from PGN 130306.
 * Depth sentence DBK, DBS or DBT from PGN 128267.
 
+TODO: Add support for GPS and AIS data.
 
 Usage:
 
