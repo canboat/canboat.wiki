@@ -43,10 +43,11 @@ In these every component does a single thing well:
 There is a bit of an asymmetric relationship in n2kd_monitor. Because it passes messages through [[analyzer]] in json mode any data served up by n2kd will be in json format. Messages being sent to n2kd are passed on directly to actisense-serial, so they have to be in the 'raw' ASCII format that that program understands.
 
 ### Typical use
-Once you have this started, it can be used in three typical manners:
+Once you have this started, it can be used in four typical manners:
 
-* As the target of an AJAX call from a JavaScript program running on a website, through a PHP proxy usually. The proxy will connect to the `n2kd` port 2597, and it will automatically receive all data received in the last 30 seconds after 2 seconds, after which the connection will be closed.
-* As the target of a TCP connection that sends a line containing `-<lf>`. This will switch the n2kd to streaming mode, and all received correct N2K messages will be passed immediately.
+* As a source of NMEA0183 data by connecting to [[n2kd]] port 2599. This can be used by applications that understand standard NMEA0183 streams. The author uses OpenCPN and iNavX.
+* As a source of NMEA 2000 data in JSON format by connecting to [[n2kd]] port 2598. This will stream messages as they are received.
+* As the target of an AJAX call from a JavaScript program running on a website, through a PHP proxy usually. The proxy will connect to the [[n2kd]] port 2597, and it will automatically receive all data received in the last 30 seconds after 2 seconds, after which the connection will be closed.
 * As the target of a TCP connection that sends a line containing a 'raw' ASCII N2K message. This message will be passed on to the [[actisense-serial]] program.
 
 An example of the last is a call to order all NMEA 2000 devices on the bus to transmit their product information:
