@@ -1,5 +1,9 @@
 At the moment there is no automake or configure process yet. The code comes with old fashioned 'make' files.
 
+It is built regularly on Linux (x86), Linux (armv7), Darwin (Mac OS X) and Windows x86 (under Cygwin). 
+
+Windows support is limited to Cygwin + GCC. This is easy to install, and fully free. Go to cygwin.com, download setup.exe and then install ''gmake'' and ''gcc''. There is no support for Visual Studio builds anymore.
+
 To build just run 'make' in the top level directory. It will build binaries in `rel/${platform}` .
 
 e.g.
