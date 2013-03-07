@@ -6,6 +6,17 @@ It provides three distinct TCP servers:
 2. A streaming JSON server. The client continuously receives JSON messages as they are received by n2kd. The port number is always one higher than the AJAX server. This server is useful for clients that are able to keep an open TCP socket and are interested in changes in values and need to respond immediately.
 3. A NMEA0183 stream. Certain messages received are translated into NMEA0183 ASCII stream. The port number is always two higher than the AJAX server.
 
+To be more useful it does some funny massaging of the JSON messages. For instance the apparent and true wind data are datagrams arriving several times a second from the source. If the daemon just stored the last datagram it would be random chance which one the client would receive. The same holds for AIS messages, you'd see only one MMSI (ship ID). So the code contains heuristics that attempt to make sure that a unique slot is generated for each such message.
+
+You can see this in the received stream:
+
+    ,"130311": 
+    {"description":"Environmental Parameters"
+    ,"35_Sea":{"timestamp":"2012-11-22-12:24:03.000","prio":"5","src":"35","dst":"255","pgn":"130311","description":"Environmental Parameters","fields":{"SID":"31","Temperature Instance":"Sea","Temperature":"19.44"}}
+    }
+
+Here the water temperature gets a key "35_Sea" instead of "35" (source device) so that a potential air temperature would be distinguished as "35_Air".
+
 ### The caching JSON server
 
 This server has been developed as a backend for HTTP servers that fulfill AJAX requests. I personally use a small PHP script that opens a connection to this server and just passes everything on.
@@ -45,6 +56,5 @@ TODO: Add support for GPS and AIS data.
     -t <timeout>: override default expiration timeout of 120s for received PGNs 
     -p <port>: override default (first) listening port of 2597
     --src-filter <list>: Filter out N2K sources for forwarding to the NMEA0183 stream
-
 
 
