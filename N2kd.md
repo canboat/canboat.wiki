@@ -6,9 +6,15 @@ It provides three distinct TCP servers:
 2. A streaming JSON server. The client continuously receives JSON messages as they are received by n2kd. The port number is always one higher than the AJAX server. This server is useful for clients that are able to keep an open TCP socket and are interested in changes in values and need to respond immediately.
 3. A NMEA0183 stream. Certain messages received are translated into NMEA0183 ASCII stream. The port number is always two higher than the AJAX server.
 
-To be more useful it does some funny massaging of the JSON messages. For instance the apparent and true wind data are datagrams arriving several times a second from the source. If the daemon just stored the last datagram it would be random chance which one the client would receive. The same holds for AIS messages, you'd see only one MMSI (ship ID). So the code contains heuristics that attempt to make sure that a unique slot is generated for each such message.
+To be more useful it generates a (complete) JSON object that contains a 2 dimensional array.
 
-You can see this in the received stream:
+The first dimension is indexed by PRN (the PGN id). This makes it easy for clients to ignore PGNS that they are not interested in.
+
+The second dimension is indexed by __key__. The key is that what is deemed a useful key. Normally it will be the source device ID, a number between 0 and 254. For some PGNs that is not sufficient because there may be many datagrams received over time that all have a different meaning or source.
+
+For instance the apparent and true wind data are datagrams arriving several times a second from the source. If the daemon just stored the last datagram it would be random chance which one the client would receive. The same holds for AIS messages, you'd see only one MMSI (ship ID). So the code contains heuristics that attempt to make sure that a unique key is generated for each such message.
+
+You can see this in the following example stream:
 
     ,"130311": 
     {"description":"Environmental Parameters"
