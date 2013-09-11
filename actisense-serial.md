@@ -30,3 +30,37 @@ On Linux you can use the standard FTDI serial driver. It used to be a bit diffic
     #   Then using /etc/udev/rules.d/10-local.rules this is also reported as a named device
     #   (something like /dev/actisense-*)
     echo 0403 d9aa > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
+
+### Raspbian Wheezy
+
+Wheezy has ftdi_sio drivers, but doesn't know about NGT-1. Adding the device ids to /etc/modules fixes it:
+
+    sudo echo 'ftdi_sio vendor=0x0403 product=0xd9aa' >>/etc/modules
+and after reboot it shows up:
+
+    pi@raspberrypi:~$ ls /dev/ttyUSB*
+    /dev/ttyUSB0
+
+relevant parts in dmesg output look like this:
+```
+[    4.448346] usb 1-1.3.4: New USB device found, idVendor=0403, idProduct=d9aa
+[    4.482511] usb 1-1.3.4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    4.513705] usb 1-1.3.4: Product: NGT-1
+[    4.519677] usb 1-1.3.4: Manufacturer: Actisense
+[    4.548954] usb 1-1.3.4: SerialNumber: 1FD34
+...
+[   15.944530] usbcore: registered new interface driver usbserial
+[   15.962356] usbcore: registered new interface driver usbserial_generic
+[   15.982807] USB Serial support registered for generic
+[   15.989932] usbserial: USB Serial Driver core
+[   16.020394] usbcore: registered new interface driver ftdi_sio
+[   16.033317] USB Serial support registered for FTDI USB Serial Device
+[   16.042458] ftdi_sio 1-1.3.4:1.0: FTDI USB Serial Device converter detected
+[   16.054942] usb 1-1.3.4: Detected FT232RL
+[   16.060884] usb 1-1.3.4: Number of endpoints 2
+[   16.067622] usb 1-1.3.4: Endpoint 1 MaxPacketSize 64
+[   16.074498] usb 1-1.3.4: Endpoint 2 MaxPacketSize 64
+[   16.081911] usb 1-1.3.4: Setting MaxPacketSize 64
+[   16.093134] usb 1-1.3.4: FTDI USB Serial Device converter now attached to ttyUSB0
+[   16.115673] ftdi_sio: v1.6.0:USB FTDI Serial Converters Driver
+```
