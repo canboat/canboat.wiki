@@ -68,7 +68,7 @@ relevant parts in dmesg output look like this:
 You can get persistent naming for the NGT-1 USB device with the following udev rule:
 ```
 pi@raspberrypi:~$ cat /etc/udev/rules.d/99-my-usb-device.rules 
-SUBSYSTEM=="tty", ACTION=="add", ATTR{ID_SERIAL}="Actisense_NGT-1_1FD34", NAME="actisense"
+SUBSYSTEM=="tty", ACTION=="add", ENV{ID_SERIAL}=="Actisense_NGT-1_1FD34", NAME="actisense"
 pi@raspberrypi:~$ canboat/rel/linux-armv6l/actisense-serial /dev/actisense 
 2013-09-11-17:37:59.458,0,262386,0,0,33,01,0e,00,34,fd,01,00,00,00,00,00,02,00,00,00,00,00,00,00,00,00,00,01,00,02,00,00,00,00,00,00,00,00
 ```
