@@ -9,11 +9,21 @@ The `n2kd_monitor` program is a small Perl program that, as it name suggests, mo
 
 ### Configuration
 It uses a configuration file, currently hardwired to `/etc/default/n2kd`.
-This can contain three variables:
+This can contain five variables:
 
     ACTISENSE_PRIMARY_DEVICE=<devicename>
     ACTISENSE_SECONDARY_DEVICE=<devicename>
     MONITOR=false
+    N2KD_OPTIONS=
+    ANALYZER_OPTIONS=
+
+For example the options that are in use on Merrimac are:
+
+    ACTISENSE_PRIMARY=/dev/actisense-can
+    MONITOR=true
+    N2KD_OPTIONS=--src-filter !3
+    ANALYZER_OPTIONS=-clocksrc 36
+
 
 ### Pipeline
 
