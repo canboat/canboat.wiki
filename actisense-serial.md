@@ -3,11 +3,18 @@ The actisense-serial program is the interface program to exactly one Actisense N
 ## Usage
 The usage is as follows:
 
-    actisense-serial [-r] [-p] [-d] <devicename>
-
-    -r = read-only, do not use stdin
-    -p = passthrough mode, forward stdin to stdout but do not write N2K messages to <devicename>
-    -d = debug mode, extra logging information shown on stderr
+    Usage: actisense-serial [-w] -[-p] [-r] [-v] [-d] [-t <n>] device
+    Options:
+      -w      writeonly mode, no data is read from device
+      -r      readonly mode, no data is sent to device
+      -p      passthru mode, data on stdin is sent to stdout but not to device
+      -v      verbose
+      -d      debug
+      -t <n>  timeout, if no message is received after <n> seconds the program quits
+      <device> can be a serial device, a normal file containing a raw log,
+      or the address of a TCP server in the format tcp://<host>[:<port>]
+    Examples: actisense-serial /dev/ttyUSB0
+              actisense-serial tcp://192.168.1.1:10001
 
 ## Single NGT-1 device
 If you have only a single NGT-1 on `/dev/ttyUSB0` the normal use mode is:
