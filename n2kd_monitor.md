@@ -39,6 +39,19 @@ In these every component does a single thing well:
 * [[analyzer]] decodes messages to json format.
 * [[n2kd]] serves as a TCP server.
 
+This is done by creating an unnamed pipe:
+
+    pipe(PIPEREAD, PIPEWRITE)
+
+and then after those pipe halves are reassigned to stdin and stdout the pipeline is called.
+
+    open STDIN, '<&PIPEREAD' or die "Can't read PIPEREAD: $!";
+    open STDOUT, '>&PIPEWRITE' or die "Can't reassign PIPEWRITE: $!";
+    open STDERR, '>>', $N2KD_LOGFILE or die "Can't write to $N2KD_LOGFILE $!";
+    ...
+    exec '/bin/bash', '-c', "actisense-serial -t 10 $ACTISENSE_PRIMARY | analyzer -clocksrc 35 -json | n2kd $N2KD_OPTIONS";
+    
+
 ### Message format
 There is a bit of an asymmetric relationship in n2kd_monitor. Because it passes messages through [[analyzer]] in json mode any data served up by n2kd will be in json format. Messages being sent to n2kd are passed on directly to actisense-serial, so they have to be in the 'raw' ASCII format that that program understands.
 
@@ -55,4 +68,3 @@ An example of the last is a call to order all NMEA 2000 devices on the bus to tr
     ./send-message/format-message 255 request_pgn 126996 | nc -q 0 localhost 2597
 
 Note: the -q 0 option to nc is optional; it causes the above command not to wait for the n2kd to respond with its JSON status.
-
