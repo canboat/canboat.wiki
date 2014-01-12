@@ -18,4 +18,4 @@ NMEA 0183:
 * [[nmea0183-serial]]
 * [[iptee]]
 
-If all you want to do is use the programs you are better off downloading the binary versions [here](http://www.keversoft.com/Keversoft/Packetlogger.html).
+Binary releases are no longer made now that the Windows version is cygwin based.
