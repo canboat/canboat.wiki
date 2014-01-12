@@ -49,7 +49,7 @@ and then after those pipe halves are reassigned to stdin and stdout the pipeline
     open STDOUT, '>&PIPEWRITE' or die "Can't reassign PIPEWRITE: $!";
     open STDERR, '>>', $N2KD_LOGFILE or die "Can't write to $N2KD_LOGFILE $!";
     ...
-    exec '/bin/bash', '-c', "actisense-serial -t 10 $ACTISENSE_PRIMARY | analyzer -clocksrc 35 -json | n2kd $N2KD_OPTIONS";
+    exec '/bin/bash', '-c', "actisense-serial -t 10 $ACTISENSE_PRIMARY | analyzer -json | n2kd $N2KD_OPTIONS";
     
 
 ### Message format
