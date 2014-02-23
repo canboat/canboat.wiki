@@ -30,56 +30,27 @@ It can be used in a pipeline in case you have multiple NGT-1s. For example if yo
 There is no program yet to set the PGN list that a NGT-1 writes out onto the bus. You need to do this using the Actisense NMEA Reader program. If you fail to do this only a very limited list of PGNs (and no useful ones) are sent out.
 
 ## Device drivers
-On Linux you can use the standard FTDI serial driver. It used to be a bit difficult, even requiring recompilation at some point, to enable this driver for a device that uses a USB device PID that the driver did not know about. This has been simplified a lot, now all you need is:
+
+On Linux you can use the standard FTDI serial driver. It used to be a bit difficult to enable this driver for a device that uses a USB device PID that the driver did not know about. 
+
+The best way with a new kernel is to add new device ID after the module is loaded. This allows the driver to function for multiple FTDI device IDs, so it will also work if you have other FTDI devices in the system.
 
     # - Detect any Actisense device. This adds a new USB ID to the FTDI driver, so is always safe.
-    #   The driver will autoenumerate the bus after this and report the new device.
-    #   Then using /etc/udev/rules.d/10-local.rules this is also reported as a named device
-    #   (something like /dev/actisense-*)
+    #   The driver will autoenumerate the bus after this and report the new device (see dmesg)
+    modprobe ftdi_sio
     echo 0403 d9aa > /sys/bus/usb-serial/drivers/ftdi_sio/new_id
 
-### Raspbian Wheezy
-
-Wheezy has ftdi_sio drivers, but doesn't know about NGT-1. Adding the device ids to /etc/modules fixes it:
+A less flexible way to tell the driver about the Actisense device ID is to load it at module load. This might make the driver not function for other devices:
 
     sudo echo 'ftdi_sio vendor=0x0403 product=0xd9aa' >>/etc/modules
 and after reboot it shows up:
-
-    pi@raspberrypi:~$ ls /dev/ttyUSB*
-    /dev/ttyUSB0
-
-relevant parts in dmesg output look like this:
-```
-[    4.448346] usb 1-1.3.4: New USB device found, idVendor=0403, idProduct=d9aa
-[    4.482511] usb 1-1.3.4: New USB device strings: Mfr=1, Product=2, SerialNumber=3
-[    4.513705] usb 1-1.3.4: Product: NGT-1
-[    4.519677] usb 1-1.3.4: Manufacturer: Actisense
-[    4.548954] usb 1-1.3.4: SerialNumber: 1FD34
-...
-[   15.944530] usbcore: registered new interface driver usbserial
-[   15.962356] usbcore: registered new interface driver usbserial_generic
-[   15.982807] USB Serial support registered for generic
-[   15.989932] usbserial: USB Serial Driver core
-[   16.020394] usbcore: registered new interface driver ftdi_sio
-[   16.033317] USB Serial support registered for FTDI USB Serial Device
-[   16.042458] ftdi_sio 1-1.3.4:1.0: FTDI USB Serial Device converter detected
-[   16.054942] usb 1-1.3.4: Detected FT232RL
-[   16.060884] usb 1-1.3.4: Number of endpoints 2
-[   16.067622] usb 1-1.3.4: Endpoint 1 MaxPacketSize 64
-[   16.074498] usb 1-1.3.4: Endpoint 2 MaxPacketSize 64
-[   16.081911] usb 1-1.3.4: Setting MaxPacketSize 64
-[   16.093134] usb 1-1.3.4: FTDI USB Serial Device converter now attached to ttyUSB0
-[   16.115673] ftdi_sio: v1.6.0:USB FTDI Serial Converters Driver
-```
 
 You can get persistent naming for the NGT-1 USB device with the following udev rule:
 ```
 pi@raspberrypi:~$ cat /etc/udev/rules.d/99-my-usb-device.rules 
 SUBSYSTEM=="tty", ACTION=="add", ENV{ID_SERIAL}=="Actisense_NGT-1_1FD34", NAME="actisense"
-pi@raspberrypi:~$ canboat/rel/linux-armv6l/actisense-serial /dev/actisense 
-2013-09-11-17:37:59.458,0,262386,0,0,33,01,0e,00,34,fd,01,00,00,00,00,00,02,00,00,00,00,00,00,00,00,00,00,01,00,02,00,00,00,00,00,00,00,00
 ```
 
-I assume the serial number above is unique, so you can find out information about your device to base the udev rule on with
+The serial number above is unique, so you can find out information about your device to base the udev rule on with
 
     udevadm info -q all -n /dev/ttyUSB0
