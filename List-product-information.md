@@ -19,6 +19,6 @@ An example output is:
     11: RS80    _Class D DSC VHF         01000_E 0210
      5: SonicHub                         10.2337                         1.0
 
-It requires a running [[n2kd]] server.
+It requires a running [[n2kd_monitor]] server.
 
 It works by sending a broadcast request on the bus for all devices to report in and listening for any response 126998 PGNs sent out by the devices on the bus.
