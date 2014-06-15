@@ -13,6 +13,7 @@ NMEA 2000 / CAN interface:
 * [[n2kd]]
 * [[n2kd_monitor]]
 * [[format-message]]
+* [[list-product-information]]
 
 NMEA 0183:
 * [[nmea0183-serial]]
