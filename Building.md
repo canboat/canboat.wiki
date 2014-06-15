@@ -42,4 +42,4 @@ make[1]: Leaving directory `/disk2/kees/canboat/nmea0183'
 
 Once you have done that run `make install` to install the executables into the `/usr/local/bin` directory.
 
-Then, to get a running server you should examine `/usr/local/bin/n2kd_monitor` and adapt it to your use. See [[n2kd_monitor]].
+Then, to get a running server you should create `/etc/default/n2kd` and adapt it to your use. See [[n2kd_monitor]] configuration. Then start n2kd by starting `/usr/local/bin/n2kd_monitor`.
