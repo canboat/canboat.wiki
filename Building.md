@@ -39,3 +39,7 @@ cc -o ../rel/linux-i586/nmea0183-serial -O3 -I../common nmeareader.c ../common/c
 cc -o ../rel/linux-i586/iptee -O3 -I../common iptee.c ../common/common.c
 make[1]: Leaving directory `/disk2/kees/canboat/nmea0183' 
 ```
+
+Once you have done that run `make install` to install the executables into the `/usr/local/bin` directory.
+
+Then, to get a running server you should examine `/usr/local/bin/n2kd_monitor` and adapt it to your use. See [[n2kd_monitor]].
