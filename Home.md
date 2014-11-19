@@ -3,6 +3,7 @@ Welcome to the canboat wiki!
 * [Read this first](wiki/CANboat)
 
 * [[Building]]
+* [[Using]]
 * [[Extending]]
 
 Programs included in CANboat:
