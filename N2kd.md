@@ -49,6 +49,10 @@ The NMEA0183 messages that can be generated are:
 * Wind data sentence MWV from PGN 130306.
 * Depth sentence DBK, DBS or DBT from PGN 128267.
 
+There is an option to only send on data coming from particular N2K sources (`--src-limit <filter>`), for instance `--src-filter 2,13` will only send data coming from addresses 2 and 13, or `--src-limit '!35'` will send data coming from all addresses except 35.
+
+If you intend to send the NMEA0183 stream to a real NMEA serial port at 4800 baud you can use the `--rate-limit` option which will make the server only pass one message per source per type per second.
+
 This is a recent addition and likely to improve, and change, over time.
 
 TODO: Add support for GPS and AIS data.
@@ -57,12 +61,12 @@ TODO: Add support for GPS and AIS data.
 
 ## Usage
 
-    usage: n2kd [-d] [-o] [-t <timeout>] [-p <port>] [--src-filter <list>]
+    usage: n2kd [-d] [-q] [-o] [-r] [--src-filter <srclist>] [--rate-limit] [-p <port>]
 
-    -d: debug mode
-    -o: stream output on stdout as well
-    -t <timeout>: override default expiration timeout of 120s for received PGNs 
-    -p <port>: override default (first) listening port of 2597
-    --src-filter <list>: Filter out N2K sources for forwarding to the NMEA0183 stream
-
-
+      -d                      debug mode
+      -q                      quiet mode
+      -o                      output mode, send all TCP client data to stdout (as well as stdin)
+      -r                      restrict mode, send no data to stdout
+      --src-filter <srclist>  restrict NMEA0183 stream to particular N2K sources
+      --rate-limit            restrict NMEA0183 stream to one message per source per second
+      -p <port>               Start servers at <port> instead of 2597
