@@ -1,5 +1,16 @@
 The `n2kd_monitor` program is a small Perl program that, as it name suggests, monitors your [[N2Kd]] program. It is written in Perl because it is not performance critical, and uses UNIX calls to fork processes and pipe programs together.
 
+
+### Prerequisites
+
+* A working Perl installation with ConfigReader::Simple installed.
+
+To install Perl, use your package manager. It's probably installed already. To install ConfigReader, use
+
+```
+sudo cpan install ConfigReader::Simple
+```
+
 ### Use
 `n2kd_monitor` is useful because it does the following things:
 
