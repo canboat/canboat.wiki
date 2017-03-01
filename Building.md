@@ -1,8 +1,8 @@
-At the moment there is no automake or configure process yet. The code comes with old fashioned 'make' files.
+At the moment there is no automake or configure process yet. The code comes with old fashioned 'make' files. It assumes you have `make`, `gcc` and `xsltproc` installed.
 
 It is built regularly on Linux (x86), Linux (armv7), Darwin (Mac OS X) and Windows x86 (under Cygwin). 
 
-Windows support is limited to Cygwin + GCC. This is easy to install, and fully free. Go to cygwin.com, download setup.exe and then install ''gmake'' and ''gcc''. There is no support for Visual Studio builds anymore.
+Windows support is limited to Cygwin + GCC. This is easy to install, and fully free. Go to cygwin.com, download setup.exe and then install `gmake` and `gcc`. There is no support for Visual Studio builds anymore.
 
 To build just run 'make' in the top level directory. It will build binaries in `rel/${platform}` .
 
@@ -40,6 +40,16 @@ cc -o ../rel/linux-i586/iptee -O3 -I../common iptee.c ../common/common.c
 make[1]: Leaving directory `/disk2/kees/canboat/nmea0183' 
 ```
 
-Once you have done that run `make install` to install the executables into the `/usr/local/bin` directory.
+If the make complains about being unable to run `xsltproc` you can just ignore this, or install it. For example for Debian/Ubuntu:
+
+```
+sudo apt-get install xsltproc
+```
+
+Once the compilation succeeds you can install the executables into the `/usr/local/bin` directory using
+
+```
+sudo make install
+```
 
 Then, to get a running server you should create `/etc/default/n2kd` and adapt it to your use. See [[n2kd_monitor]] configuration. Then start n2kd by starting `/usr/local/bin/n2kd_monitor`.
