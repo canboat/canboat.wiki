@@ -3,12 +3,12 @@ The `n2kd_monitor` program is a small Perl program that, as it name suggests, mo
 
 ### Prerequisites
 
-* A working Perl installation with ConfigReader::Simple installed.
+* A working Perl installation with Config::General installed.
 
-To install Perl, use your package manager. It's probably installed already. To install ConfigReader, use
+To install Perl, use your package manager. It's probably installed already. To install Config, use
 
 ```
-sudo cpan install ConfigReader::Simple
+sudo cpan install Config::General
 ```
 
 ### Use
