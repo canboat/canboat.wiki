@@ -3,13 +3,14 @@ The actisense-serial program is the interface program to exactly one Actisense N
 ## Usage
 The usage is as follows:
 
-    Usage: actisense-serial [-w] -[-p] [-r] [-v] [-d] [-t <n>] device
+    Usage: actisense-serial [-w] -[-p] [-r] [-v] [-d] [-s <n>] [-t <n>] device
     Options:
       -w      writeonly mode, no data is read from device
       -r      readonly mode, no data is sent to device
       -p      passthru mode, data on stdin is sent to stdout but not to device
       -v      verbose
       -d      debug
+      -s <n>  set baudrate to 38400, 57600, 115200 or 230400
       -t <n>  timeout, if no message is received after <n> seconds the program quits
       <device> can be a serial device, a normal file containing a raw log,
       or the address of a TCP server in the format tcp://<host>[:<port>]
@@ -21,6 +22,10 @@ If you have only a single NGT-1 on `/dev/ttyUSB0` the normal use mode is:
 
     actisense-serial -r /dev/ttyUSB0
 
+If you use a NGT-1 with firmware 2.500 or higher, or a NGT-1 that has been programmed to use a baudrate of 230400, use:
+
+    actisense-serial -s 230400 -r /dev/ttyUSB0
+
 ## Multiple NGT-1 devices
 It can be used in a pipeline in case you have multiple NGT-1s. For example if you have data on Actisense #1 (example devicename /dev/ttyS1) that you want to send out to Actisense #2 (device /dev/ttyS2) and want to analyze the PGNs on both networks you'd use the following:
 
@@ -28,6 +33,13 @@ It can be used in a pipeline in case you have multiple NGT-1s. For example if yo
 
 ## Determining what is written to the NMEA bus
 There is no program yet to set the PGN list that a NGT-1 writes out onto the bus. You need to do this using the Actisense NMEA Reader program. If you fail to do this only a very limited list of PGNs (and no useful ones) are sent out.
+
+## Wrong baud rate
+If you do not get any output from actisense-serial or only error messages like these:
+
+    ERROR 2018-04-07T08:42:41.266Z [actisense-serial] DLE followed by unexpected char 21, ignore message
+
+you are using the wrong baudrate. Use the `-s` switch to use the correct one. The default baudrate is 115200 but newer firmware uses 230400.
 
 ## Device drivers
 
