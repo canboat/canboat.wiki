@@ -30,7 +30,7 @@ we get:
     New PGN 130306 for device 36 (heap 5480 bytes)
     2011-11-24-22:42:04.437 2  36 255 130306 Wind Data:  SID = 177; Wind Speed = 0.92 m/s; Wind Angle = 353.4 deg; Reference = Apparent
 
-The default output is readable for humans, but not very good for computers to parse and process further. If you want to use the analyzer in your software you're better of using the `-json` option which will produce lines like this:
+The default output is readable for humans, but not very good for computers to parse and process further. If you want to use the analyzer in your software you are better off using the `-json` option which will produce lines like this:
 
     {"timestamp":"2011-11-24-22:42:04.388","prio":"2","src":"36","dst":"255","pgn":"127251","description":"Rate of Turn","fields":{"SID":"125","Rate":"0.0934"}}
     {"timestamp":"2011-11-24-22:42:04.390","prio":"2","src":"36","dst":"255","pgn":"127250","description":"Vessel Heading","fields":{"SID":"0","Heading":"182.4","Deviation":"0.0","Variation":"0.0","Reference":"Magnetic"}}
