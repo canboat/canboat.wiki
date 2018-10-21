@@ -26,4 +26,4 @@ You can use CANboat with Signal K, but it is easier to use the port to JavaScrip
 
 ## Using CANboat with its own proprietary JSON server
 
-See [[n2kd]] and [[n2kd-monitor]].
+See [[n2kd]] and [[n2kd_monitor]].
