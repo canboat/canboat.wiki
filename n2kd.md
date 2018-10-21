@@ -1,10 +1,10 @@
-The `n2kd` program reads parsed output from [[analyzer]] in *json* format, stores it and then sends it on to TCP clients, still in *json* format, and converts the stream to a NMEA0183 data stream.
+The `n2kd` program reads parsed output from [[analyzer]] in *json* format, stores it and then sends it on to TCP clients, still in *json* format, and also converts some PGNs to a NMEA0183 data stream accessible over TCP.
 
 It provides three distinct TCP servers:
 
-1. A caching JSON server.  The default port number is 2597 and can be overruled with -p.
+1. A caching JSON server that provides a single snapshot of the latest received data of all PGNs, in fully valid JSON format.  The default port number is 2597 and can be overruled with -p.
 2. A streaming JSON server. The client continuously receives JSON messages as they are received by n2kd. The port number is always one higher than the AJAX server. This server is useful for clients that are able to keep an open TCP socket and are interested in changes in values and need to respond immediately.
-3. A NMEA0183 stream. Certain messages received are translated into NMEA0183 ASCII stream. The port number is always two higher than the AJAX server.
+3. A NMEA0183 stream. Certain PGNs received are translated into NMEA0183 ASCII stream. The port number is always two higher than the AJAX server.
 
 To be more useful it generates a (complete) JSON object that contains a 2 dimensional array.
 
@@ -36,9 +36,9 @@ This server does the following for every incoming client connection:
 
 ### The streaming JSON server
 
-This server does not processing on the incoming data received from analyze. It just passes on each record as it is received. Thus this can be used to provide a 2nd (or 3rd... etc) consumer of the JSON messages.
+This server does not do any processing on the incoming data received from analyze. It just passes on each record as it is received. Thus this can be used to provide a 2nd (or 3rd... etc) consumer of the JSON messages.
 
-I personally use this with small scripts that monitor a particular value and then send alarms, switch off consumers etc. -- for instance when the battery voltage goes below 24V all consumers are switched off.
+I personally use this with small scripts that monitor a particular value and then send alarms, switch off consumers etc. -- for instance, when the battery voltage goes below 24V all consumers are switched off.
 
 ### The NMEA0183 server
 
@@ -53,7 +53,7 @@ There is an option to only send on data coming from particular N2K sources (`--s
 
 If you intend to send the NMEA0183 stream to a real NMEA serial port at 4800 baud you can use the `--rate-limit` option which will make the server only pass one message per source per type per second.
 
-This is a recent addition and likely to improve, and change, over time.
+This is a recent addition and likely to improve and change, over time.
 
 TODO: Add support for GPS and AIS data.
 
