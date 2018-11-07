@@ -2,7 +2,7 @@ At the moment there is no automake or configure process yet. The code comes with
 
 It is built regularly on Linux (x86), Linux (armv7), Darwin (Mac OS X) and Windows x86 (under Cygwin). 
 
-Windows support is limited to Cygwin + GCC. This is easy to install, and fully free. Go to cygwin.com, download setup.exe and then install `gmake` and `gcc`. There is no support for Visual Studio builds anymore.
+Windows support is limited to Cygwin + GCC. This is easy to install, and fully free. Go to cygwin.com, download setup.exe and then install `make`, `gcc-core` and `libxslt`. There is no support for Visual Studio builds anymore.
 
 To build just run 'make' in the top level directory. It will build binaries in `rel/${platform}` .
 
@@ -51,5 +51,3 @@ Once the compilation succeeds you can install the executables into the `/usr/loc
 ```
 sudo make install
 ```
-
-Then, to get a running server you should create `/etc/default/n2kd` and adapt it to your use. See [[n2kd_monitor]] configuration. Then start n2kd by starting `/usr/local/bin/n2kd_monitor`.
