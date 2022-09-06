@@ -48,14 +48,14 @@ The NMEA0183 messages that can be generated are:
 * Compass heading sentence HDG, HDM or HDT from PGN 127250.
 * Wind data sentence MWV from PGN 130306.
 * Depth sentence DBK, DBS or DBT from PGN 128267.
+* GPS position and speed data.
+* AIS information.
 
 There is an option to only send on data coming from particular N2K sources (`--src-limit <filter>`), for instance `--src-filter 2,13` will only send data coming from addresses 2 and 13, or `--src-limit '!35'` will send data coming from all addresses except 35.
 
 If you intend to send the NMEA0183 stream to a real NMEA serial port at 4800 baud you can use the `--rate-limit` option which will make the server only pass one message per source per type per second.
 
 This is a recent addition and likely to improve and change, over time.
-
-TODO: Add support for GPS and AIS data.
 
 
 
