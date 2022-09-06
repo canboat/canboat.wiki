@@ -1,6 +1,6 @@
 The CANBoat suite consists of small programs that you need to use together to produce a working system. It is not _turnkey_ at all. 
 
-If are a non-technical sailor who wants to use NMEA 2000 devices you may be better of using one of the projects that use CANboat or its sibling [CANboatJS](https://github.com/canboat/canboatjs) and provide a less technical experience.
+If you are a non-technical sailor who wants to use NMEA 2000 devices you may be better of using one of the projects that use CANboat or its sibling [CANboatJS](https://github.com/canboat/canboatjs) and provide a less technical experience:
 
 * [OpenPlotter](http://www.sailoog.com/)
 * [Signal K](http://signalk.org/installation.html)
@@ -23,6 +23,8 @@ For this reason, we have reverse engineered the NMEA 2000 database by network ob
 
 NMEA 2000 / CAN interface:
 * [[actisense-serial]]
+* [[ikonvert-serial]]
+* [[candump2analyzer]]
 * [[analyzer]]
 * [[n2kd]]
 * [[n2kd_monitor]]
