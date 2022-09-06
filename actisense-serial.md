@@ -3,19 +3,22 @@ The actisense-serial program is the interface program to exactly one Actisense N
 ## Usage
 The usage is as follows:
 
-    Usage: actisense-serial [-w] -[-p] [-r] [-v] [-d] [-s <n>] [-t <n>] device
+    Usage: rel/darwin-arm64/actisense-serial [-w] -[-p] [-r] [-v] [-d] [-s <n>] [-t <n>] device
+
     Options:
       -w      writeonly mode, no data is read from device
       -r      readonly mode, no data is sent to device
       -p      passthru mode, data on stdin is sent to stdout but not to device
       -v      verbose
       -d      debug
-      -s <n>  set baudrate to 38400, 57600, 115200 or 230400
+      -s <n>  set baudrate to 38400, 57600, 115200, 230400
       -t <n>  timeout, if no message is received after <n> seconds the program quits
+      -o      output commands sent to stdin to the stdout
       <device> can be a serial device, a normal file containing a raw log,
       or the address of a TCP server in the format tcp://<host>[:<port>]
-    Examples: actisense-serial /dev/ttyUSB0
-              actisense-serial tcp://192.168.1.1:10001
+
+      Examples: rel/darwin-arm64/actisense-serial /dev/ttyUSB0
+                rel/darwin-arm64/actisense-serial tcp://192.168.1.1:10001
 
 ## Single NGT-1 device
 If you have only a single NGT-1 on `/dev/ttyUSB0` the normal use mode is:
