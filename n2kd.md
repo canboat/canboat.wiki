@@ -61,7 +61,7 @@ This is a recent addition and likely to improve and change, over time.
 
 ## Usage
 
-    usage: n2kd [-d] [-q] [-o] [-r] [--src-filter <srclist>] [--rate-limit] [-p <port>]
+    usage: n2kd [-d] [-q] [-o] [-r] [--src-filter <srclist>] [--rate-limit] [-p <port>] | -version
 
       -d                      debug mode
       -q                      quiet mode
@@ -70,3 +70,7 @@ This is a recent addition and likely to improve and change, over time.
       --src-filter <srclist>  restrict NMEA0183 stream to particular N2K sources
       --rate-limit            restrict NMEA0183 stream to one message per source per second
       -p <port>               Start servers at <port> instead of 2597
+      -u <target-addr> <port> Send UDP datagrams to UDP address indicated, can be wildcard address
+      --nmea0183              Start no servers and send NMEA0183 data on stdout (this is mainly for debugging)
+      -fixtime str            Print str as timestamp in logging
+      -version                Show version number on stdout
