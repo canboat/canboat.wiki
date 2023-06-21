@@ -1,3 +1,7 @@
+As of version 5.0.0 we are distributing a binary version for Windows 10/11 on x86_64. See the tagged release versions. This is a reduced version that only contains the binary programs, not any of the Perl/PHP written utility scripts and is strictly meant for "hands on" work replaying or analysing NMEA data.
+
+For all other platforms you will need to build from source. Since C compilers are freely available on Linux and macOS this is no great hardship.
+
 At the moment there is no automake or configure process yet. The code comes with old fashioned 'make' files. It assumes you have `make`, `gcc` and `xsltproc` installed.
 
 It is built regularly on Linux (x86), Linux (armv7), Darwin (Mac OS X) and Windows x86 (under Cygwin). 
