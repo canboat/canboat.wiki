@@ -22,11 +22,15 @@ For this reason, we have reverse engineered the NMEA 2000 database by network ob
 * https://github.com/mbj4668/n2k (Erlang)
 * https://github.com/negrusti/NMEA2000-Analyzer (Microsoft Windows, GUI)
 
-## Next steps
+## Next steps for users
 
 * [[Building]]
 * [[Using]]
+
+## Next steps for developers
+
 * [[Extending]]
+* [[Using the definitions in other software]]
 
 ## Programs included in CANboat:
 
