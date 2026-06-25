@@ -1,5 +1,13 @@
 The `n2kd` program reads parsed output from [[analyzer]] in *json* format, stores it and then sends it on to TCP clients, still in *json* format, and also converts some PGNs to a NMEA0183 data stream accessible over TCP.
 
+# NOTE
+
+The `n2kd` program is deprecated and is going to be discontinued in the next major release 7.0. 
+
+You migrate to using the Rust implementation from https://github.com/canboat/canboat-rs instead.
+
+## What does it do
+
 It provides three distinct TCP servers:
 
 1. A caching JSON server that provides a single snapshot of the latest received data of all PGNs, in fully valid JSON format.  The default port number is 2597 and can be overruled with -p.
