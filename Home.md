@@ -15,12 +15,20 @@ The NMEA 2000 database and implementation are copyrighted by the NMEA (National 
 
 For this reason, we have reverse engineered the NMEA 2000 database by network observation and assembling data from public sources. Since we are reverse engineering we are also able to include company-specific PGNs from companies such as Navico, Airmar, Garmin, Raymarine and Furuno.
 
-## Other projects using the PGN definitions from CANboat
+## Sibling projects
+
+The same authors work on:
 
 * https://github.com/canboat/canboatjs (Javascript)
+* https://github.com/canboat/canboat-rs (Rust)
+
+## Other projects using the PGN definitions from CANboat
+
 * https://github.com/aldas/go-nmea-client (Go)
 * https://github.com/mbj4668/n2k (Erlang)
 * https://github.com/negrusti/NMEA2000-Analyzer (Microsoft Windows, GUI)
+* https://github.com/tomer-w/nmea2000 (Python)
+
 
 ## Next steps for users
 
