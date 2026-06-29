@@ -46,12 +46,17 @@ The same authors work on:
 NMEA 2000 / CAN interface:
 * [[actisense-serial]]
 * [[ikonvert-serial]]
+* [[socketcan-serial]]
+* [[maretron-ipg]]
 * [[candump2analyzer]]
+* [[socketcan-writer]]
 * [[analyzer]]
 * [[n2kd]]
 * [[n2kd_monitor]]
 * [[format-message]]
 * [[list-product-information]]
+* [[group-function]]
+* [[replay]]
 
 NMEA 0183:
 * [[nmea0183-serial]]
