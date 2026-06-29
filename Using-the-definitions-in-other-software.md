@@ -4,7 +4,7 @@ The CANboat package contains definitions in three forms: in C, XML and JSON.
 
 The C definitions in `analyzer/*.h` are in a form that is tedious to use elsewhere, and no guarantees are made that their format will not change.
 
-There are two forms of the XML and JSON files, 'v1' and 'v2'. The v1 files (pgns.xml and pgns.json) is still included for older downstream projects that use them, but they should not be used for new projects anymore. The v2 files (canboat.*) are much better defined and have more consistency.
+Use the v2 files (`canboat.xml` and `canboat.json`, in the `docs` directory). The older 'v1' files (`pgns.xml` and `pgns.json`, formerly in `analyzer/`) have been removed; they were less well defined and should not be used. If you still depend on them, pin to an older release.
 
 ## XML
 

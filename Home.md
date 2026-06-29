@@ -28,6 +28,7 @@ The same authors work on:
 * https://github.com/mbj4668/n2k (Erlang)
 * https://github.com/negrusti/NMEA2000-Analyzer (Microsoft Windows, GUI)
 * https://github.com/tomer-w/nmea2000 (Python)
+* https://github.com/tomer-w/ha-nmea2000 (Home Assistant integration)
 
 
 ## Next steps for users
