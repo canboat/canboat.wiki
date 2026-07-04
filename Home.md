@@ -25,6 +25,7 @@ The same authors work on:
 ## Other projects using the PGN definitions from CANboat
 
 * https://github.com/aldas/go-nmea-client (Go)
+* https://github.com/fard-draf/korri-n2k (Rust, embedded)
 * https://github.com/mbj4668/n2k (Erlang)
 * https://github.com/negrusti/NMEA2000-Analyzer (Microsoft Windows, GUI)
 * https://github.com/tomer-w/nmea2000 (Python)
