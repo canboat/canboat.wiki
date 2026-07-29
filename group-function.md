@@ -1,6 +1,6 @@
 # Use
 
-The `group-function` programs construct NMEA 2000 **Group Function** messages (PGN 126208) and emit them in canboat format on `stdout`, ready to pipe to a gateway writer (for example [actisense-serial] `-w`, [ikonvert-serial] `-w` or [socketcan-writer]). They let you exercise the request/command side of the protocol — for example asking a device for a PGN, or telling it to change a field.
+The `group-function` programs construct NMEA 2000 **Group Function** messages (PGN 126208) and emit them in canboat format on `stdout`, ready to pipe to a gateway writer (for example [[actisense-serial]] `-w`, [[ikonvert-serial]] `-w` or [[socketcan-writer]]). They let you exercise the request/command side of the protocol — for example asking a device for a PGN, or telling it to change a field.
 
 Two binaries are built:
 

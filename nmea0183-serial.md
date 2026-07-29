@@ -1,4 +1,4 @@
-nmea0183-serial is an extremely simple program that opens a serial port using POSIX system calls and then sends out the data received on stdout. As such it is very much written in the [[UNIX filter]] style of programming.
+nmea0183-serial is an extremely simple program that opens a serial port using POSIX system calls and then sends out the data received on stdout. As such it is very much written in the classic UNIX filter style: read stdin, write stdout, do one thing.
 
 It is commonly used together with [[iptee]] and other receivers of this data to send the received data to consumers.
 

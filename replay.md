@@ -21,6 +21,6 @@ Replay a capture in real time into the analyzer:
 
     cat capture.raw | replay | analyzer
 
-Or back onto a CAN bus (see [socketcan-writer]):
+Or back onto a CAN bus (see [[socketcan-writer]]):
 
     cat capture.raw | replay | socketcan-writer vcan0

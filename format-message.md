@@ -24,5 +24,5 @@ A very useful variation of this is for a request for PGN 126996, which is the "P
 
     format-message 255 request_pgn 126996
 
-and send it to [[actisense-serial]] directly or via [[n2kd]] (see [[n2kd_monitor]] for an example), you will know the name and type of all devices on your bus.
+and send it to [[actisense-serial]] directly, or write it into a pipeline that has the gateway open (see [[Using]] for the fifo and socket recipes), you will know the name and type of all devices on your bus.
 

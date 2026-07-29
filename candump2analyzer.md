@@ -1,6 +1,6 @@
 # Use
 
-`candump2analyzer` will translate the dump format created by various Linux [candump](https://manpages.debian.org/testing/can-utils/candump.1.en.html) programs into a format suited to pipe to [analyzer].
+`candump2analyzer` will translate the dump format created by various Linux [candump](https://manpages.debian.org/testing/can-utils/candump.1.en.html) programs into a format suited to pipe to [[analyzer]].
 
 It understands the formats produced by various candump programs, which, unfortunately, do not all produce the same output.
 The formats understood are:

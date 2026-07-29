@@ -11,9 +11,18 @@ Linux and macOS, where C compilers are freely available.
 > in the repository. The summary below is just an overview; if it ever
 > disagrees with `BUILDING.md`, `BUILDING.md` wins.
 
+There are **two build systems and they are independent** — build whichever side
+you need, or both:
+
+* `make` builds the **C programs** into `rel/<platform>/`.
+* `cargo build --release` builds the **`canboat` binary and the Rust crates**
+  into `target/release/`.
+
+Both are tier 1. Neither is needed to build the other.
+
 ## Dependencies
 
-To build the **binaries** you always need:
+To build the **C binaries** you always need:
 
 * GNU (or compatible) `make`
 * a C compiler — `gcc` or `clang` (MSVC is not supported)
@@ -25,7 +34,11 @@ generated`) you also need:
 * `xmllint` (Debian/Ubuntu: `libxml2-utils`)
 * `python3` (with `venv`)
 
-## Building
+To build the **Rust side** you need a recent stable Rust toolchain, most easily
+installed via [rustup](https://rustup.rs/). The minimum supported version is
+enforced in CI; `cargo build` will tell you if yours is too old.
+
+## Building the C programs
 
 ```bash
 git clone https://github.com/canboat/canboat.git
@@ -33,7 +46,27 @@ cd canboat
 make            # builds the binaries into rel/${platform}/
 ```
 
-To (re)generate the definition files as well:
+## Building the Rust binary
+
+```bash
+cargo build --release      # produces target/release/canboat
+cargo test --workspace     # runs the test suite
+```
+
+The PGN database is compiled in from `database/` at build time via `keel`, so
+there is nothing to load or distribute at runtime — editing the YAML and
+rebuilding is all it takes to pick up a database change. See [[Extending]].
+
+To make the subcommands answer to the historical tool names:
+
+```bash
+./target/release/canboat install-shims
+```
+
+It only claims names that no other program already holds, so it is safe to run
+where the C tools are installed. See [[The canboat binary]].
+
+## Regenerating the definition files
 
 ```bash
 make generated  # runs the test suite first, then regenerates docs/ and the DBC

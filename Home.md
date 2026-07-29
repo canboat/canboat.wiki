@@ -1,64 +1,102 @@
-The CANBoat suite consists of small programs that you need to use together to produce a working system. It is not _turnkey_ at all.
-It is meant for engineers/hobbyists that want to look at the data on their NMEA 2000 network -- either for reverse engineering,
-analysis, replay, testing, debugging other devices etc.
+CANboat is a set of command-line programs for working with CAN networks on
+BOATs. The most common such network on board — and currently the only kind this
+suite can analyse — is NMEA 2000.
 
-If you are a non-technical sailor who wants to use NMEA 2000 devices you are better of using one of the projects that use CANboat or its sibling [CANboatJS](https://github.com/canboat/canboatjs) and provide a less technical experience:
+It is not _turnkey_. It is meant for engineers and hobbyists who want to look at
+the data on their NMEA 2000 network: reverse engineering, analysis, replay,
+testing, debugging other devices.
 
-* [OpenPlotter](http://www.sailoog.com/)
-* [Signal K](http://signalk.org/installation.html)
+If you are a non-technical sailor who just wants to *use* NMEA 2000 devices, you
+will be better served by a project built on top of CANboat or its sibling
+[CANboatJS](https://github.com/canboat/canboatjs):
 
-All CANboat programs are command-line driven programs to work with CAN networks on BOATs. 
+* [OpenPlotter](https://openplotter.org/)
+* [Signal K](https://signalk.org/)
 
-The most common version of CAN networks on board, and in fact at the moment the only ones that this suite can analyze, are NMEA 2000 PGNs.
+## Why reverse engineering
 
-The NMEA 2000 database and implementation are copyrighted by the NMEA (National Marine Electronics Association). Access is restricted to members and parties that pay for it. If they do so they are not able to divulge the content of the database, thus making it impossible for open source developers to get access to it.
+The NMEA 2000 database and implementation are copyrighted by the
+[NMEA](http://www.nmea.org) (National Marine Electronics Association). Access is
+restricted to members and to parties who pay for it, and those parties are not
+permitted to divulge the content — which makes it impossible for open source
+developers to obtain it legitimately.
 
-For this reason, we have reverse engineered the NMEA 2000 database by network observation and assembling data from public sources. Since we are reverse engineering we are also able to include company-specific PGNs from companies such as Navico, Airmar, Garmin, Raymarine and Furuno.
+So we reverse engineered the database by observing real networks and assembling
+data from public sources. Because we are reverse engineering rather than
+licensing, we can also cover company-specific PGNs from Navico, B&G, Airmar,
+Garmin, Raymarine, Furuno, Fusion, Maretron, Victron and others.
 
-## Sibling projects
+## Two implementations, both supported
 
-The same authors work on:
+As of v8 there are two: the original C programs, and a single Rust binary called
+`canboat`. **Both are tier 1** — supported, tested and released together.
 
-* https://github.com/canboat/canboatjs (Javascript)
-* https://github.com/canboat/canboat-rs (Rust)
+* The C `analyzer` and the `*-serial` gateway drivers stay tier 1. They are
+  small, dependency-light, and build with nothing but `make` and a C compiler.
+* `canboat convert` and the Rust gateway support are tier 1 *alongside* their C
+  counterparts, not instead of them. Use whichever suits you.
+* Everything with no C equivalent — `canboat server`, `canboat tui`,
+  `canboat n2kd` — is tier 1 as the only implementation.
 
-## Other projects using the PGN definitions from CANboat
+The remaining C converters, the helper scripts in `util/` (PHP, perl and ksh)
+and the Python tooling will most likely move to Rust in time. The C `n2kd` and
+`n2kd_monitor` already have, and were removed in v8; see [[n2kd]].
 
-* https://github.com/aldas/go-nmea-client (Go)
-* https://github.com/fard-draf/korri-n2k (Rust, embedded)
-* https://github.com/mbj4668/n2k (Erlang)
-* https://github.com/negrusti/NMEA2000-Analyzer (Microsoft Windows, GUI)
-* https://github.com/tomer-w/nmea2000 (Python)
-* https://github.com/tomer-w/ha-nmea2000 (Home Assistant integration)
+## Getting started
 
+* [[Building]] — build the C programs, the Rust binary, or both
+* [[Using]] — worked examples, from simple to less simple
+* [[The canboat binary]] — the Rust binary and its subcommands
 
-## Next steps for users
+## For developers
 
-* [[Building]]
-* [[Using]]
+* [[Extending]] — add or correct a PGN definition
+* [[Library]] — embed NMEA 2000 decoding in your own Rust program
+* [[Using the definitions in other software]] — the XML/JSON database
 
-## Next steps for developers
+## The programs
 
-* [[Extending]]
-* [[Using the definitions in other software]]
+**Read from a gateway or interface**
 
-## Programs included in CANboat:
+* [[actisense-serial]] — Actisense NGT-1 / W2K-1 (C, tier 1)
+* [[ikonvert-serial]] — Digital Yacht iKonvert (C, tier 1)
+* [[socketcan-serial]] — Linux SocketCAN (C, tier 1, Linux only)
+* [[maretron-ipg]] — Maretron IPG100 (C, tier 1)
+* `canboat interface` — all four of the above in one command (Rust, tier 1) — see [[The canboat binary]]
 
-NMEA 2000 / CAN interface:
-* [[actisense-serial]]
-* [[ikonvert-serial]]
-* [[socketcan-serial]]
-* [[maretron-ipg]]
-* [[candump2analyzer]]
-* [[socketcan-writer]]
-* [[analyzer]]
-* [[n2kd]]
-* [[n2kd_monitor]]
-* [[format-message]]
-* [[list-product-information]]
-* [[group-function]]
-* [[replay]]
+**Decode**
 
-NMEA 0183:
-* [[nmea0183-serial]]
-* [[iptee]]
+* [[analyzer]] — decode to text or JSON (C, tier 1)
+* `canboat convert` — the same, plus format conversion (Rust, tier 1) — see [[The canboat binary]]
+
+**Serve, browse, replay**
+
+* [[n2kd]] — multiplex decoded JSON to TCP clients (Rust)
+* `canboat server` — device → decode → serve, in one process (Rust) — see [[The canboat binary]]
+* `canboat tui` — interactive terminal browser (Rust) — see [[The canboat binary]]
+* [[replay]] — pace a capture at its original timing
+
+**Convert and help**
+
+* [[candump2analyzer]] — Linux can-utils and other raw captures
+* [[socketcan-writer]] — write frames to a SocketCAN interface (Linux only)
+* [[format-message]] — build a single frame from field values (PHP script; `canboat format-message` is the Rust equivalent)
+* [[group-function]] — request/command group functions
+* [[List product information]] — list devices on the bus (PHP script)
+* [[nmea0183-serial]], [[iptee]] — NMEA 0183 plumbing
+
+## Sibling project
+
+* [https://github.com/canboat/canboatjs](https://github.com/canboat/canboatjs) (JavaScript)
+
+The Rust library used to be a separate project, `canboat-rs`. It was merged into
+the main repository in v8 — see [[Library]].
+
+## Other projects using the CANboat PGN definitions
+
+* [go-nmea-client](https://github.com/aldas/go-nmea-client) (Go)
+* [korri-n2k](https://github.com/fard-draf/korri-n2k) (Rust, embedded)
+* [n2k](https://github.com/mbj4668/n2k) (Erlang)
+* [NMEA2000-Analyzer](https://github.com/negrusti/NMEA2000-Analyzer) (Windows, GUI)
+* [nmea2000](https://github.com/tomer-w/nmea2000) (Python)
+* [ha-nmea2000](https://github.com/tomer-w/ha-nmea2000) (Home Assistant integration)

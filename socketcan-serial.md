@@ -1,8 +1,8 @@
 # Use
 
-`socketcan-serial` bridges a Linux [SocketCAN](https://www.kernel.org/doc/html/latest/networking/can.html) interface to and from the canboat FAST text format. It reads NMEA 2000 frames from the CAN interface and writes them to `stdout` in a form suited to pipe into [analyzer], and (unless run read-only) sends frames arriving on `stdin` out onto the bus.
+`socketcan-serial` bridges a Linux [SocketCAN](https://www.kernel.org/doc/html/latest/networking/can.html) interface to and from the canboat FAST text format. It reads NMEA 2000 frames from the CAN interface and writes them to `stdout` in a form suited to pipe into [[analyzer]], and (unless run read-only) sends frames arriving on `stdin` out onto the bus.
 
-It is the SocketCAN counterpart of [actisense-serial] and [ikonvert-serial]. By default it claims an ISO address and acts as a device on the network (announcing an ISO NAME and sending a heartbeat); this can be disabled for a purely passive bridge.
+It is the SocketCAN counterpart of [[actisense-serial]] and [[ikonvert-serial]]. By default it claims an ISO address and acts as a device on the network (announcing an ISO NAME and sending a heartbeat); this can be disabled for a purely passive bridge.
 
 # Usage
 
