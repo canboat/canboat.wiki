@@ -7,10 +7,16 @@ iptee could do with some improving, by making the DNS lookup and TCP connect pha
 For the most common use scenario see [[nmea0183-serial]].
 
 ```
-$ iptee
-Usage: iptee [-w] [-t|-u] host port [host port ...]
+Usage: iptee [-w] [-d] [-q] [-s|-t|-u] host port [host port ...] | -version
 
 This program forwards stdin to the given TCP and UDP ports.
 Stdin is also forwarded to stdout unless -w is used.
-...
+
+Options:
+-w - writeonly - only write to network clients/servers, not stdout
+-d - debug     - log debug information
+-q - quiet     - do not log status information
+-s - server    - host and port are a TCP server
+-u - udp       - host and port are a UDP address that data is sent to
+-t - tcp       - host and port are a TCP server that data is sent to
 ```

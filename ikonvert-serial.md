@@ -1,5 +1,7 @@
 The ikonvert-serial program is the interface program to exactly one Digital Yacht iKonvert USB device.
 
+It is tier 1 and stays that way. `canboat interface --kind ikonvert` does the same job and is also tier 1 — see [[The canboat binary]].
+
 ## Usage
 The usage is as follows:
 

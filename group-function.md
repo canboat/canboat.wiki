@@ -4,27 +4,36 @@ The `group-function` programs construct NMEA 2000 **Group Function** messages (P
 
 Two binaries are built:
 
-- **`request-group-function`** — sends a *Request* Group Function (ask a device to transmit a PGN, optionally filtered by field values).
-- **`command-group-function`** — sends a *Command* Group Function (tell a device to set field values), including a transmission interval.
+- **`request-group-function`** — sends a *Request* Group Function: ask a device
+  to start reporting a PGN **at a given interval**, optionally filtered by field
+  values. The interval is a required argument.
+- **`command-group-function`** — sends a *Command* Group Function: tell a device
+  to set field values. It takes no interval.
+
+Note which one carries the interval — it is the *request*, not the command,
+which is the opposite of what most people guess.
 
 In both, `<field>` is a decimal field number within the target PGN and `<value>` is a hexadecimal value whose length determines how many bytes are encoded.
 
 # Usage
 
-    request-group-function <dest> <prio> <pgn> <field>=<value> ... | -version
+    request-group-function <dest> <prio> <pgn> <interval> <field>=<value> ...
 
-    command-group-function <dest> <prio> <pgn> <interval> <field>=<value> ...
+    command-group-function <dest> <prio> <pgn> <field>=<value> ... | -version
 
 | Argument | Meaning |
 | -------- | ------- |
 | `<dest>` | destination address (255 = broadcast) |
 | `<prio>` | CAN priority |
 | `<pgn>` | target PGN |
-| `<interval>` | (command only) requested transmission interval |
+| `<interval>` | (`request` only) requested transmission interval, in milliseconds |
 | `<field>=<value>` | zero or more parameter pairs; field decimal, value hex |
 
 # Example
 
-Request PGN 126996 (Product Information) from address 35, then send it to the bus:
+Ask address 35 to report PGN 126996 (Product Information) every 2000 ms, and
+send that request onto the bus:
 
-    request-group-function 35 6 126996 | socketcan-writer nmea2000
+    request-group-function 35 6 126996 2000 | socketcan-writer nmea2000
+
+Maximum 20 `<field>=<value>` pairs.

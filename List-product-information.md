@@ -21,4 +21,8 @@ An example output is:
 
 It needs a running server to talk to — `canboat server`, or a pipeline ending in [[n2kd]]. (It used to require the C `n2kd_monitor`, which was removed in v8.)
 
-It works by sending a broadcast request on the bus for all devices to report in and listening for any response 126998 PGNs sent out by the devices on the bus.
+It works by broadcasting an ISO Request for PGN 126996 (Product Information) —
+and 126998 (Configuration Information) — and listening for the replies. The
+listing above is built from the 126996 responses.
+
+It is a PHP script in `util/`, not a compiled program.

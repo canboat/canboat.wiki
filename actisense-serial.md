@@ -1,4 +1,9 @@
-The actisense-serial program is the interface program to exactly one Actisense NGT-1 USB or serial.
+`actisense-serial` is the interface program for one Actisense gateway: an NGT-1
+over USB or serial, a W2K-1, or a TCP-attached gateway. It also reads Actisense
+log files, so it doubles as a converter for captures you have been sent.
+
+It is tier 1 and stays that way. `canboat interface --kind ngt1` does the same
+job and is also tier 1 — see [[The canboat binary]].
 
 ## Usage
 The usage is as follows:
@@ -8,13 +13,14 @@ The usage is as follows:
     Options:
       -w      writeonly mode, no data is read from device
       -r      readonly mode, no data is sent to device
-      -p      passthru mode, data on stdin is sent to stdout but not to device
+      -p      passthru mode, data on stdin is also sent to stdout (in addition to the device)
       -v      verbose
       -d      debug
       -s <n>  set baudrate to 38400, 57600, 115200, 230400
       -t <n>  timeout, if no message is received after <n> seconds the program quits
-      -o      output commands sent to stdin to the stdout
+      -o      alias for -p (kept for backward compatibility; -p is preferred)
       <device> can be a serial device, a normal file containing a raw log,
+      an Actisense .ebl log, a W2K-1 JSON capture (auto-detected),
       or the address of a TCP server in the format tcp://<host>[:<port>]
 
       Examples: rel/darwin-arm64/actisense-serial /dev/ttyUSB0
