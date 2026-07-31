@@ -37,6 +37,11 @@ Edit the YAML directly if you prefer, then:
     ./keel/keel check        # rule-check the database
     make generated           # regenerate everything downstream
 
+`make generated` rebuilds every artifact — the XML, HTML, JSON, DBC, the C
+data tables and the Rust tables — and needs xsltproc, xmllint and python for
+the first four. If you are only working on the Rust side, `make rust`
+regenerates just what it needs and then builds.
+
 `keel` has a few other useful modes:
 
 | | |

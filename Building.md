@@ -49,13 +49,24 @@ make            # builds the binaries into rel/${platform}/
 ## Building the Rust binary
 
 ```bash
-cargo build --release      # produces target/release/canboat
-cargo test --workspace     # runs the test suite
+make rust                  # produces target/release/canboat
+make rust-tests            # runs the test suite
 ```
 
-The PGN database is compiled in from `database/` at build time via `keel`, so
-there is nothing to load or distribute at runtime — editing the YAML and
-rebuilding is all it takes to pick up a database change. See [[Extending]].
+Those are thin wrappers over `cargo build --release --workspace` and
+`cargo test --workspace`, with one extra step in front: `keel generate`.
+
+The PGN database is compiled into the binary, so there is nothing to load or
+distribute at runtime. It reaches the Rust code as tables that `keel` generates
+from `database/` and that are **committed** to the repository — there is no
+build script, because one could not be published: a build script cannot read
+`database/`, which sits above the crate.
+
+So **a bare `cargo build` will not pick up a `database/` edit.** Use `make rust`,
+which regenerates first. It needs no xsltproc, xmllint or python — unlike
+`make generated`, which also produces the XML/HTML/JSON/DBC artifacts — and it
+rewrites only the files whose content actually changed, so it does not disturb
+the C build. See [[Extending]].
 
 To make the subcommands answer to the historical tool names:
 

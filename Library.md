@@ -21,10 +21,15 @@ something to build against.
 
 ## The database is compiled in
 
-`canboat-core` compiles the PGN database into the binary at build time, from the
-YAML in `database/` via the `keel` tool. There is nothing to load, nothing to
-ship alongside your program and no runtime parse of a 2 MB JSON file. Picking up
-a database change means rebuilding.
+`canboat-core` compiles the PGN database into the binary. There is nothing to
+load, nothing to ship alongside your program and no runtime parse of a 2 MB
+JSON file.
+
+The tables are generated from the YAML in `database/` by the `keel` tool and
+committed to the repository, so the crate has no build script at all — which is
+what makes it publishable, and means it builds fast for you. If you are working
+in a checkout and edit `database/`, run `make rust` rather than `cargo build`,
+so the tables are regenerated first.
 
 That is also why there is no version-skew problem: the definitions your program
 decodes with are the definitions it was compiled against.
