@@ -1,5 +1,10 @@
-This page has been merged into [[Using]], which now covers reading a log,
-watching a live bus, filtering to one device or PGN, browsing interactively,
-serving to other software, replaying, and writing to the bus.
+> **This wiki is no longer maintained.** CANboat's documentation is now part
+> of the repository, and published on the [documentation site](https://canboat.github.io/canboat/).
 
-See [[Using]].
+This page has moved: **[Using CANboat](https://canboat.github.io/canboat/using.html)**.
+
+Its source is [doc/using.md](https://github.com/canboat/canboat/blob/master/doc/using.md) in the repository.
+
+See also:
+
+- [The same with the C programs](https://canboat.github.io/canboat/c/using.html)
